@@ -1,0 +1,5 @@
+SELECT DISTINCT departament.DEPARTMENT_NAME FROM departament
+INNER JOIN pracownicy ON departament.DEPARTMENT_ID = pracownicy.DEPARTMENT_ID
+INNER JOIN zamowienia ON zamowienia.DEPARTMENT_ID = pracownicy.DEPARTMENT_ID;
+
+SELECT SUM(PRODUCT.PURCHASE_PRICE)
