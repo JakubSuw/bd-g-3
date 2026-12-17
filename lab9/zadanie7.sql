@@ -1,0 +1,8 @@
+SELECT category.CATEGORY_NAME AS "Kategoria produktu",
+	PRODUCT.PRODUCT_NAME AS "Nazwa produktu",
+    PRODUCT.PURCHASE_PRICE AS "Cena",
+    MIN() OVER (
+    PARTITION BY pu
+    )
+FROM PRODUCT INNER JOIN category
+ON PRODUCT.CATEGORY_ID = category.CATEGORY_ID;
